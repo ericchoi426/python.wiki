@@ -3,7 +3,7 @@ import sys
 
 ```
 
-# decompress
+# my_decmps
 
 
 ```python
@@ -11,7 +11,7 @@ import sys
 # @param    inputData   입력데이터 (문자열)
 # @return   입력된 문자열의 압축을 해제한 결과 문자열
 ##########################################
-def getDecompressedString(inputData):
+def get_decompressed_string(inputData):
 
     result = ""
 
@@ -31,17 +31,17 @@ def getDecompressedString(inputData):
 
 ```
 
-# decompressRun
+# my_decmps_run
 
 
 ```python
 # -----------------------------------------------
-# 이 파일은 수정하면 안되며, 제공된 Decompress.py 파일의
+# 이 파일은 수정하면 안되며, 제공된 my_decmps.py 파일의
 # 함수를 수정해서 프로그램을 완성해야 합니다.
 # -----------------------------------------------
 # from decompress.Decompress import *
 import sys
-sys.path.append("..")
+sys.my_find_path.append("..")
 
 
 ######################
@@ -50,7 +50,7 @@ sys.path.append("..")
 def main():
     inputData = loadData()
     printInput(inputData)
-    result = getDecompressedString(inputData)
+    result = get_decompressed_string(inputData)
     printResult(result)
 
 
@@ -95,7 +95,7 @@ if __name__ == '__main__':
     [압축해제결과] aaabbbbccccc
     
 
-# effort
+# my_compute_effort
 
 
 ```python
@@ -104,7 +104,7 @@ if __name__ == '__main__':
 # @param    monthWorkInfo   월의 근무 정보
 # @return   휴일 업무시간(분)
 ##########################################
-def getOffDayWork(monthWorkInfo):
+def get_off_day_work(monthWorkInfo):
 
     offDayWork = 0
 
@@ -129,7 +129,7 @@ def getOffDayWork(monthWorkInfo):
 # @param    monthWorkInfo   월의 근무 정보
 # @return   인정 M/M (소수점 3번째 자리에서 반올림)
 ##########################################
-def getManMonth(monthWorkInfo):
+def get_man_month(monthWorkInfo):
 
     manMonth = 0
 
@@ -164,7 +164,7 @@ def getManMonth(monthWorkInfo):
     return manMonth
 ```
 
-# effortRun
+# my_compute_effort_run
 
 
 ```python
@@ -172,9 +172,9 @@ def getManMonth(monthWorkInfo):
 # 이 파일은 수정하면 안되며, 제공된 Effort.py 파일의
 # 함수를 수정해서 프로그램을 완성해야 합니다.
 # -----------------------------------------------
-#from effort.Effort import *
+#from my_compute_effort.Effort import *
 import sys
-sys.path.append("..")
+sys.my_find_path.append("..")
 
 
 ######################
@@ -183,10 +183,10 @@ sys.path.append("..")
 def main():
     monthWorkInfo = loadData()
 
-    offDayWork = getOffDayWork(monthWorkInfo)
+    offDayWork = get_off_day_work(monthWorkInfo)
     printOffDayWork(offDayWork)
 
-    manMonth = getManMonth(monthWorkInfo)
+    manMonth = get_man_month(monthWorkInfo)
     printManMonth(manMonth)
 
 
@@ -296,7 +296,7 @@ if __name__ == '__main__':
      0.69
     
 
-# path
+# my_find_path
 
 
 ```python
@@ -305,7 +305,7 @@ if __name__ == '__main__':
 # @param    inputData   입력 데이터 (경로 문자열 목록)
 # @return   파일의 개수
 ##########################################
-def getNumberOfFiles(inputData):
+def get_Number_Of_Files(inputData):
 
     numOfFiles = 0
 
@@ -325,7 +325,7 @@ def getNumberOfFiles(inputData):
 # @param    inputData   입력 데이터 (경로 문자열 목록)
 # @return   디렉토리의 개수
 ##########################################
-def getNumberOfDirectories(inputData):
+def get_Number_Of_Directories(inputData):
 
     numOfDir = 0
 
@@ -346,7 +346,7 @@ def getNumberOfDirectories(inputData):
 
 ```
 
-# pathRun
+# my_find_path_run
 
 
 ```python
@@ -354,9 +354,9 @@ def getNumberOfDirectories(inputData):
 # 이 파일은 수정하면 안되며, 제공된 PathRun.py 파일의
 # 함수를 수정해서 프로그램을 완성해야 합니다.
 #-----------------------------------------------
-#from path.Path import *
+#from my_find_path.Path import *
 import sys
-sys.path.append("..")
+sys.my_find_path.append("..")
 
 
 ######################
@@ -366,10 +366,10 @@ def main():
     inputData = loadData()
     printInput(inputData)
 
-    numOfFiles = getNumberOfFiles(inputData)
+    numOfFiles = get_Number_Of_Files(inputData)
     printNumberOfFiles(numOfFiles)
 
-    numOfDirs = getNumberOfDirectories(inputData)
+    numOfDirs = get_Number_Of_Directories(inputData)
     printNumberOfDirectories(numOfDirs)
 
 
@@ -462,7 +462,7 @@ if __name__ == '__main__':
 # @return   "내부 물"을 9로 변경한 빙산 지도 데이터
 ##########################################
 
-def convertInnerWater(inputData):
+def convert_inner_water(inputData):
 
     innerMap = None
 
@@ -484,31 +484,31 @@ def convertInnerWater(inputData):
 
     # 벽 안쪽에 대해 물 체크
     for i in range(max(rowSize, colSize)-1):
-        checkOutWater(innerMap)
+        checkOut_Water(innerMap)
 
     # 내부 물 9로 체크
-    checkInnerWater(innerMap)
+    check_inner_water(innerMap)
 
     # -1을 다시 0으로 변경
-    rollbackOutWater(innerMap)
+    rollback_out_water(innerMap)
 
     # <----------------------------여기까지 구현 (1)
 
     return innerMap
 
 
-def checkOutWater(innerMap):
+def checkOut_Water(innerMap):
     for i in range(len(innerMap)):
         for j in range(len(innerMap[0])):
             if innerMap[i][j] == 0:
-                around = getAround(innerMap, i, j)
+                around = get_around(innerMap, i, j)
                 for a in around:
                     if a == -1:
                         innerMap[i][j] = -1
                         break
 
 
-def getAround(innerMap, row, col):
+def get_around(innerMap, row, col):
     up, right, down, left = -9, -9, -9, -9
 
     if row != 0:
@@ -526,14 +526,14 @@ def getAround(innerMap, row, col):
     return up, right, down, left
 
 
-def checkInnerWater(innerMap):
+def check_inner_water(innerMap):
     for i in range(len(innerMap)):
         for j in range(len(innerMap[0])):
             if innerMap[i][j] == 0:
                 innerMap[i][j] = 9
 
 
-def rollbackOutWater(innerMap):
+def rollback_out_water(innerMap):
     for i in range(len(innerMap)):
         for j in range(len(innerMap[0])):
             if innerMap[i][j] == -1:
@@ -546,18 +546,18 @@ def rollbackOutWater(innerMap):
 # @param    icebergMap		빙산 지도 데이터
 # @return   빙산이 모두 사라지는 년 수
 ##########################################
-def getCollapseYear(icebergMap):
+def get_collapse_Year(icebergMap):
 
     collYear = 0
 
     # 여기서부터 구현 -------------------------> (1)
 
-    innerMap = convertInnerWater(icebergMap)
+    innerMap = convert_inner_water(icebergMap)
 
-    while hasIce(innerMap):
+    while has_ice(innerMap):
         collYear += 1
         innerMap = warm(innerMap)
-        innerMap = convertInnerWater(innerMap)
+        innerMap = convert_inner_water(innerMap)
 
     # <----------------------------여기까지 구현 (1)
 
@@ -573,7 +573,7 @@ def warm(icebergMap):
             val = innerMap[i][j]
 
             if 1 <= val <= 4:
-                around = getAround(innerMap, i, j)
+                around = get_around(innerMap, i, j)
                 outWaterCount = 0
                 for a in around:
                     if a == 0:
@@ -589,7 +589,7 @@ def warm(icebergMap):
     return innerMap
 
 
-def hasIce(innerMap):
+def has_ice(innerMap):
     for i in range(len(innerMap)):
         for j in range(len(innerMap[0])):
             if innerMap[i][j] != 0:
@@ -618,7 +618,7 @@ def printMap(dataList, collYear):
 # -----------------------------------------------
 #from iceberg.Iceberg import *
 import sys
-sys.path.append("..")
+sys.my_find_path.append("..")
 
 
 ######################
@@ -628,10 +628,10 @@ def main():
     inputData = loadData()
     printInput(inputData)
 
-    innerMap = convertInnerWater(inputData)
+    innerMap = convert_inner_water(inputData)
     printInnerWaterMap(innerMap)
 
-    collYear = getCollapseYear(innerMap)
+    collYear = get_collapse_Year(innerMap)
     printCollapseYear(collYear)
 
 
@@ -723,7 +723,7 @@ if __name__ == '__main__':
     4
     
 
-# oneCard
+# my_one_card
 
 
 ```python
@@ -732,7 +732,7 @@ if __name__ == '__main__':
 # @param    inputData		입력데이터 (문자열 배열)
 # @return   boolean			원카드 룰 적합 여부 (true/false)
 ##########################################
-def isValidOnecardRule(inputData):
+def check_valid_Onecard_Rule(inputData):
 
     result = True
 
@@ -752,7 +752,7 @@ def isValidOnecardRule(inputData):
 
 ```
 
-# oneCardRun
+# my_one_card_run
 
 
 ```python
@@ -762,7 +762,7 @@ def isValidOnecardRule(inputData):
 # -----------------------------------------------
 #from onecard.OneCard import *
 import sys
-sys.path.append("..")
+sys.my_find_path.append("..")
 
 
 ######################
@@ -771,7 +771,7 @@ sys.path.append("..")
 def main():
     inputData = loadData()
     printInput(inputData)
-    result = isValidOnecardRule(inputData)
+    result = check_valid_Onecard_Rule(inputData)
     printResult(result)
 
 
@@ -822,7 +822,7 @@ if __name__ == '__main__':
     True
     
 
-# matrixsum
+# my_sum_of_matrix
 
 
 ```python
@@ -831,7 +831,7 @@ if __name__ == '__main__':
 # @param    inputData		입력데이터 (이중 리스트)
 # @return   가로(행)의 합이 추가된 이중 리스트
 ##########################################
-def getHorizontalSum(inputData):
+def get_sum_of_horizon(inputData):
 
     summedData = None
 
@@ -868,7 +868,7 @@ def getHorizontalSum(inputData):
 # @param    summedData		가로(행)의 합이 추가된 이중 리스트
 # @return   좌우 교환 후 세로(열)의 합이 추가된 이중 리스트
 ##########################################
-def getVerticalSum(summedData):
+def get_sum_of_vert(summedData):
 
     resultData = None
 
@@ -908,7 +908,7 @@ def getVerticalSum(summedData):
 
 ```
 
-# matrixsumRun
+# my_sum_of_matrix_run
 
 
 ```python
@@ -916,9 +916,9 @@ def getVerticalSum(summedData):
 # 이 파일은 수정하면 안되며, 제공된 MatrixSum.py 파일의
 # 함수를 수정해서 프로그램을 완성해야 합니다.
 # -----------------------------------------------
-#from matrixsum.MatrixSum import *
+#from my_sum_of_matrix.MatrixSum import *
 import sys
-sys.path.append("..")
+sys.my_find_path.append("..")
 
 
 ######################
@@ -928,10 +928,10 @@ def main():
     inputData = loadData()
     printInput(inputData)
 
-    summedData = getHorizontalSum(inputData)
+    summedData = get_sum_of_horizon(inputData)
     printHorizontalData(summedData)
 
-    resultData = getVerticalSum(summedData)
+    resultData = get_sum_of_vert(summedData)
     printVerticalData(resultData)
 
 
@@ -1027,7 +1027,7 @@ if __name__ == '__main__':
     
     
 
-# keypad
+# my_solve_keypad
 
 
 ```python
@@ -1037,7 +1037,7 @@ if __name__ == '__main__':
 # @param    inputData		유효성을 검증할 키패드 암호
 # @return   "가", "나" 유효성 검증 결과
 ##########################################
-def checkSimpleValidate(inputData):
+def check_Simple_Validate(inputData):
 
     valid = True
 
@@ -1070,7 +1070,7 @@ def checkSimpleValidate(inputData):
 # @param    inputData		유효성을 검증할 키패드 암호
 # @return   "다", "라" 유효성 검증 결과
 ##########################################
-def checkComplexValidate(inputData):
+def check_Complex_Validate(inputData):
 
     valid = True
 
@@ -1110,7 +1110,7 @@ def checkComplexValidate(inputData):
 
 ```
 
-# keypadRun
+# my_solve_keypad_run
 
 
 ```python
@@ -1118,9 +1118,9 @@ def checkComplexValidate(inputData):
 # 이 파일은 수정하면 안되며, 제공된 KeyPad.py 파일의
 # 함수를 수정해서 프로그램을 완성해야 합니다.
 # ----------------------------------------------
-#from keypad.KeyPad import *
+#from my_solve_keypad.KeyPad import *
 import sys
-sys.path.append("..")
+sys.my_find_path.append("..")
 
 
 ######################
@@ -1131,12 +1131,12 @@ def main():
 
     printTitle1()
     for data in inputData[0:3]:
-        result = checkSimpleValidate(data)
+        result = check_Simple_Validate(data)
         printResult(data, result)
 
     printTitle2()
     for data in inputData[3:6]:
-        result = checkComplexValidate(data)
+        result = check_Complex_Validate(data)
         printResult(data, result)
 
 
@@ -1223,7 +1223,7 @@ if __name__ == '__main__':
     
     
 
-# travelTime
+# my_solve_travel_time
 
 
 ```python
@@ -1235,9 +1235,9 @@ if __name__ == '__main__':
 # @param    destination			도착지
 # @return   셔틀을 타지 않고 최소 이동 시간
 ##########################################
-def getTravelTimeWithoutShuttle(bicycleStation, start, destination):
+def get_TravelTime_Without_Shuttle(bicycleStation, start, destination):
 
-    travelTime = 0
+    my_solve_travel_time = 0
 
     ## 여기서부터 구현 -------------------------> (1)
     # 도보 이동 240초, 자전거 70초, 셔틀 20초
@@ -1245,7 +1245,7 @@ def getTravelTimeWithoutShuttle(bicycleStation, start, destination):
     startLoc = int(start[1:])
     endLoc = int(destination[1:])
     # 도보 이동 시간
-    travelTime = abs(endLoc - startLoc) * 240
+    my_solve_travel_time = abs(endLoc - startLoc) * 240
 
     # 1. 출발지에서 가장 가까운 자전거 보관소를 찾고 거기까지의 도보 이동시간 계산
     biStartLoc = startLoc
@@ -1264,12 +1264,12 @@ def getTravelTimeWithoutShuttle(bicycleStation, start, destination):
         biLoc = int(bicycleStation[i][1:])
         if biLoc != startLoc:
             biTime = abs(biLoc - biStartLoc) * 70 + abs(endLoc - biLoc) * 240 + startTime
-            if travelTime > biTime:
-                travelTime = biTime
+            if my_solve_travel_time > biTime:
+                my_solve_travel_time = biTime
 
     ## <----------------------------여기까지 구현 (1)
 
-    return travelTime
+    return my_solve_travel_time
 
 
 ##########################################
@@ -1281,9 +1281,9 @@ def getTravelTimeWithoutShuttle(bicycleStation, start, destination):
 # @param    departure			출발시간
 # @return   셔틀을 타지 않고 최소 이동 시간
 ##########################################
-def getTravelTime(bicycleStation, start, destination, departure):
+def get_Travel_Time(bicycleStation, start, destination, departure):
 
-    travelTime = 0
+    my_solve_travel_time = 0
 
     ## 여기서부터 구현 -------------------------> (1)
     currentTime = departure.split(":")
@@ -1302,15 +1302,15 @@ def getTravelTime(bicycleStation, start, destination, departure):
     busTime = (20 * 11) + toBusTime + fromBusTime + waitTime
 
     # 셔틀 이용 시 시간과 자전거 이용 시 시간 중 최소값
-    travelTime = min(busTime, getTravelTimeWithoutShuttle(bicycleStation, start, destination))
+    my_solve_travel_time = min(busTime, get_TravelTime_Without_Shuttle(bicycleStation, start, destination))
 
     ## <----------------------------여기까지 구현 (1)
 
-    return travelTime
+    return my_solve_travel_time
 
 ```
 
-# travelTimeRun
+# my_travelTime_run
 
 
 
@@ -1321,7 +1321,7 @@ def getTravelTime(bicycleStation, start, destination, departure):
 # -----------------------------------------------
 #from traveltime.TravelTime import *
 import sys
-sys.path.append("..")
+sys.my_find_path.append("..")
 
 
 ######################
@@ -1337,11 +1337,11 @@ def main():
     printInput(bicycle, start, destination, departure)
 
     # 1. 셔틀을 타지 않고 출발지에서 도착지까지 최소 이동하는 시간(초)을 구하는 기능
-    time1 = getTravelTimeWithoutShuttle(bicycle, start, destination)
+    time1 = get_TravelTime_Without_Shuttle(bicycle, start, destination)
     printResult1(time1)
 
     # 2. 셔틀 탑승이 가능할 때, 출발지에서 도착지까지 최소 이동 시간(초)을 구하는 기능
-    time2 = getTravelTime(bicycle, start, destination, departure)
+    time2 = get_Travel_Time(bicycle, start, destination, departure)
     printResult2(time2)
 
 
