@@ -5,6 +5,7 @@
 # 	 * @return int[][] "내부 물"을 9로 변경한 빙산 지도 데이터
 # @return   "내부 물"을 9로 변경한 빙산 지도 데이터
 ##########################################
+
 def convertInnerWater(inputData):
 
     innerMap = None
