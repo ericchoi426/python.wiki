@@ -1,0 +1,43 @@
+##########################################
+# 파일의 개수를 계산하는 기능
+# @param    inputData   입력 데이터 (경로 문자열 목록)
+# @return   파일의 개수
+##########################################
+def getNumberOfFiles(inputData):
+
+    numOfFiles = 0
+
+    # 여기서부터 구현 -------------------------> (1)
+
+    for data in inputData:
+        if not data.endswith("/"):
+            numOfFiles += 1
+
+    # <----------------------------여기까지 구현 (1)
+
+    return numOfFiles
+
+
+##########################################
+# 디렉토리의 개수를 계산하는 기능
+# @param    inputData   입력 데이터 (경로 문자열 목록)
+# @return   디렉토리의 개수
+##########################################
+def getNumberOfDirectories(inputData):
+
+    numOfDir = 0
+
+    # 여기서부터 구현 -------------------------> (1)
+
+    dirSet = set()  # 중복 제거를 위해 Set 자료구조를 사용함
+
+    for data in inputData:
+        while data.find("/") > -1:
+            data = data[0:data.rfind("/")]
+            dirSet.add(data)
+
+    numOfDir = len(dirSet)
+
+    # <----------------------------여기까지 구현 (1)
+
+    return numOfDir
