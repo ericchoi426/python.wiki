@@ -450,7 +450,7 @@ if __name__ == '__main__':
     ----------------------------------------
     
 
-# iceberg
+# my_iceberg_compute
 
 
 ```python
@@ -607,7 +607,7 @@ def printMap(dataList, collYear):
     print()
 ```
 
-# icebergRun
+# my_iceberg_compute_run
 
 
 
@@ -616,7 +616,7 @@ def printMap(dataList, collYear):
 # 이 파일은 수정하면 안되며, 제공된 Iceberg.py 파일의
 # 함수를 수정해서 프로그램을 완성해야 합니다.
 # -----------------------------------------------
-#from iceberg.Iceberg import *
+#from my_iceberg_compute.Iceberg import *
 import sys
 sys.my_find_path.append("..")
 
