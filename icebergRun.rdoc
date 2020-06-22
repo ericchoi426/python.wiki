@@ -1,0 +1,87 @@
+# -----------------------------------------------
+# 이 파일은 수정하면 안되며, 제공된 Iceberg.py 파일의
+# 함수를 수정해서 프로그램을 완성해야 합니다.
+# -----------------------------------------------
+from iceberg.Iceberg import *
+import sys
+sys.path.append("..")
+
+
+######################
+# 메인 함수
+######################
+def main():
+    inputData = loadData()
+    printInput(inputData)
+
+    innerMap = convertInnerWater(inputData)
+    printInnerWaterMap(innerMap)
+
+    collYear = getCollapseYear(innerMap)
+    printCollapseYear(collYear)
+
+
+#########################
+# inputData 가져오는 함수
+#########################
+def loadData():
+
+    ##################
+    # 제공 데이터 1
+    ##################
+    inputData = [
+        [0, 0, 0, 0],
+        [0, 0, 4, 0],
+        [0, 4, 0, 4],
+        [0, 4, 0, 4],
+        [0, 4, 4, 4],
+        [0, 0, 0, 0]
+    ]
+
+    ##################
+    # 제공 데이터 2
+    ##################
+    # inputData = [
+    #     [0, 0, 0, 0, 4, 4],
+    #     [0, 0, 0, 4, 0, 4],
+    #     [0, 4, 4, 0, 4, 4],
+    #     [0, 4, 0, 0, 4, 0],
+    #     [4, 4, 4, 4, 4, 0],
+    #     [0, 4, 0, 0, 0, 0]
+    # ]
+
+    return inputData
+
+
+###################################
+# 출력을 위한 함수들
+###################################
+def printInput(inputData):
+    print("---------------- 초기 입력 데이터 ----------------")
+    print("[지도]")
+    printList(inputData)
+
+
+def printInnerWaterMap(innerMap):
+    print('########## 현재 지도에서 외부 물을 구분 ##########')
+    printList(innerMap)
+
+
+def printCollapseYear(collYear):
+    print('##### 몇 년 후 빙산이 모두 사라지는지 구하기 #####')
+    print(collYear)
+
+
+def printList(dataList):
+    for row in dataList:
+        for data in row:
+            print("{0:5d}".format(data), end='\t')
+        print()
+    print()
+
+
+#####################################
+# 메인 함수 실행
+#####################################
+if __name__ == '__main__':
+    main()
